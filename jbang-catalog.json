@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "walk": {
+      "script-ref": "LearnToWalk.java",
+      "description": "Soft creatures learn to walk while you look: 2,048 at once, in Java on the GPU. Quarkus, jitNN, TornadoVM"
+    }
+  },
+  "templates": {}
+}

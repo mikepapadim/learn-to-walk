@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn to Walk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Learn to Walk</h1>
+  <p>Nobody shows them how. 2,048 creatures try at once, in Java on the GPU, and learn from those that came far.</p>
+</header>
+<main id="main">
+  <canvas id="stage" aria-label="Creatures of several generations race. Drag one to push it"></canvas>
+  <p id="hint" role="status">Loading</p>
+  <div class="code" id="panel" hidden>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="life" aria-selected="true">A life</button><button role="tab" data-tab="evolution" aria-selected="false">Learning</button></div>
+    <pre id="code" tabindex="0"></pre>
+  </div>
+</main>
+<nav>
+  <div class="tools" id="bodies"></div>
+  <div class="tools" id="worlds"><button data-world="10 0" aria-pressed="true">Earth</button><button data-world="10 0.18" aria-pressed="false">Hills</button><button data-world="1.6 0" aria-pressed="false">Moon</button><button data-world="22 0" aria-pressed="false">Heavy</button></div>
+  <div class="tools"><button id="race">Race again</button><button id="forget">Forget everything</button><button id="pause" aria-pressed="false">Stop learning</button><button id="show" aria-pressed="false">Show the code</button></div>
+</nav>
+<section>
+  <div><h2>Paint your own</h2><div id="cells"></div><div class="pick"><button data-paint="M" aria-pressed="true"><i class="swatch" style="background:var(--muscle)"></i>Muscle</button><button data-paint="S" aria-pressed="false"><i class="swatch" style="background:var(--soft)"></i>Soft</button><button data-paint="." aria-pressed="false">Erase</button></div></div>
+  <div class="chart"><h2>How far they come in six seconds</h2><canvas id="curve"></canvas><p id="learned"></p></div>
+  <div class="chart"><h2>Where all 2,048 of this generation ended</h2><canvas id="ends"></canvas></div>
+</section>
+<div id="server" class="server" aria-live="polite"><b id="server-name">Quarkus</b><span id="server-facts">connecting</span><span id="speed"></span></div>
+<footer>Bodies made of soft cells and muscles are an idea from <a href="https://evolutiongym.github.io/">Evolution Gym</a>. The learning is <a href="https://arxiv.org/abs/1703.03864">evolution strategies</a>.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
