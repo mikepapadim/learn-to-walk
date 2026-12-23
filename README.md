@@ -45,8 +45,8 @@ JDK 25 on the `PATH` or in `JAVA_HOME`. `./run.sh --plain` starts without the ca
 
 | Median of 5 starts, RTX 3070, JDK 25.0.2 | Without | With |
 |---|---:|---:|
-| The page answers | @PLAINPAGE@ | @AOTPAGE@ |
-| The first 2,048 creatures have lived | @PLAINGPU@ | @AOTGPU@ |
+| The page answers | 0.50 s | 0.21 s |
+| The first 2,048 creatures have lived | 1.85 s | 1.24 s |
 
 The page shows these times for its own start. The kernels are still compiled for the GPU at each start; the cache does not cover them.
 
@@ -63,7 +63,7 @@ The page shows these times for its own start. The kernels are still compiled for
 1. **A body** is points and springs. A muscle makes its springs up to 40% longer or shorter. The ground pushes back and holds the feet.
 2. **A brain** is a small neural network: 16 neurons that feel where the points are and how fast they move, and hear a clock.
 3. **A life** is six seconds, in steps of 1/480 of a second. One GPU thread lives one life:
-   [`Life`](src/main/java/demo/walk/Life.java), a TornadoVM kernel. 2,048 lives take about @MS@ ms on an RTX 3070, with the dog.
+   [`Life`](src/main/java/demo/walk/Life.java), a TornadoVM kernel. 2,048 lives take about 200 ms on an RTX 3070.
 4. **Learning** is [evolution strategies](https://arxiv.org/abs/1703.03864) by Salimans and others (2017). The creatures come in pairs whose
    brains differ from the best so far in opposite ways. Every pair votes for the better of the two, jitNN adds up the votes on the GPU,
    and its Adam optimiser takes a step. No gradient goes through the world, so it may be as rough as it likes.
