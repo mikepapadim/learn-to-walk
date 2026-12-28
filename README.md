@@ -29,7 +29,7 @@ Then open http://localhost:8092. There is nothing to download but the libraries:
 
 You need Linux x86-64, an NVIDIA GPU and its driver, and the CUDA toolkit 12.6 or newer. JBang fetches JDK 25 if you do not have it.
 
-**Mac:** the Metal driver for Apple silicon is included, but nobody has run this demo on a Mac yet.
+**Mac:** the Metal driver for Apple silicon is included. Tested on a Mac with an M4 Pro, with JBang.
 [MAC_TESTING.md](MAC_TESTING.md) lists what is left to test.
 
 `PORT` changes the port. The server listens on localhost only.

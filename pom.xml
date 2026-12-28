@@ -12,6 +12,7 @@
         <quarkus.version>4.0.1</quarkus.version>
         <jitnn.version>0.3.0</jitnn.version>
         <tornadovm.version>8.3.1-jdk22plus</tornadovm.version>
+        <gpu/>
     </properties>
 
     <dependencyManagement>
@@ -117,7 +118,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
-                    <argLine>--enable-native-access=ALL-UNNAMED -Dtornado.device.memory=3GB -Djava.awt.headless=true</argLine>
+                    <argLine>--enable-native-access=ALL-UNNAMED -Dtornado.device.memory=3GB -Djava.awt.headless=true ${gpu}</argLine>
                 </configuration>
             </plugin>
             <plugin>
@@ -130,4 +131,15 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- with the drivers for CUDA and Metal side by side, TornadoVM would ask for CUDA, also on a Mac -->
+        <profile>
+            <id>mac</id>
+            <activation><os><family>mac</family></os></activation>
+            <properties>
+                <gpu>-Dtornado.metal.priority=100</gpu>
+            </properties>
+        </profile>
+    </profiles>
 </project>
